@@ -17,9 +17,7 @@ from logreg_utils import (
 plt.style.use("seaborn-v0_8-whitegrid")
 
 
-# ---------------------------------------------------------------------------
-# 1. Sigmoid curve
-# ---------------------------------------------------------------------------
+# Sigmoid curve
 def demo_sigmoid():
     z = np.linspace(-10, 10, 200)
     fig, ax = plt.subplots(figsize=(6, 4))
@@ -32,9 +30,7 @@ def demo_sigmoid():
     plt.show()
 
 
-# ---------------------------------------------------------------------------
-# 2. Tumor-size style 1-D classification scatter
-# ---------------------------------------------------------------------------
+# Tumor style scatter
 def demo_tumor_scatter():
     rng = np.random.default_rng(1)
     x_benign = rng.normal(3, 1, 8)
@@ -48,9 +44,7 @@ def demo_tumor_scatter():
     plt.show()
 
 
-# ---------------------------------------------------------------------------
-# 3. 2-feature scatter + decision boundary (after fitting w, b)
-# ---------------------------------------------------------------------------
+# 2 feature scatter + decision boundary
 def demo_decision_boundary():
     rng = np.random.default_rng(0)
     X_pos = rng.normal(loc=[2, 2], scale=0.6, size=(20, 2))
@@ -69,9 +63,6 @@ def demo_decision_boundary():
     plt.show()
 
 
-# ---------------------------------------------------------------------------
-# 4. Interactive w/b explorer (slider version of plt_quad_logistic)
-# ---------------------------------------------------------------------------
 def demo_interactive_explorer():
     rng = np.random.default_rng(1)
     x_benign = rng.normal(3, 1, 8)

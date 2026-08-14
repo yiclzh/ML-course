@@ -9,14 +9,6 @@ def sigmoid(z):
 
 
 def compute_cost_logistic(X, y, w, b, lambda_=0.0):
-    """
-    Binary cross-entropy cost for logistic regression, with optional L2 reg.
-
-    X : (m, n) feature matrix
-    y : (m,)   labels, 0 or 1
-    w : (n,)   weights
-    b : scalar bias
-    """
     m = X.shape[0]
     z = X @ w + b
     f_wb = sigmoid(z)
@@ -28,7 +20,6 @@ def compute_cost_logistic(X, y, w, b, lambda_=0.0):
 
 
 def compute_gradient_logistic(X, y, w, b, lambda_=0.0):
-    """Gradient of the cost above w.r.t. w and b (handy if you go on to gradient descent)."""
     m = X.shape[0]
     z = X @ w + b
     f_wb = sigmoid(z)
@@ -39,7 +30,6 @@ def compute_gradient_logistic(X, y, w, b, lambda_=0.0):
 
 
 def gradient_descent(X, y, w_in, b_in, alpha, num_iters, lambda_=0.0):
-    """Simple batch gradient descent. Returns final w, b and cost history."""
     w, b = w_in.copy(), b_in
     cost_history = []
     for i in range(num_iters):
@@ -52,7 +42,6 @@ def gradient_descent(X, y, w_in, b_in, alpha, num_iters, lambda_=0.0):
 
 
 def plot_data(X, y, ax=None, pos_label="y=1", neg_label="y=0"):
-    """Scatter-plot 2-feature data, color/marker coded by class."""
     if ax is None:
         _, ax = plt.subplots()
     pos = y == 1
@@ -67,7 +56,6 @@ def plot_data(X, y, ax=None, pos_label="y=1", neg_label="y=0"):
 
 
 def plot_tumor_data(x, y, ax=None):
-    """1-D scatter in the style of the course's tumor-size example (x=size, y=0/1)."""
     if ax is None:
         _, ax = plt.subplots()
     pos = y == 1
@@ -83,7 +71,6 @@ def plot_tumor_data(x, y, ax=None):
 
 
 def plot_decision_boundary(X, y, w, b, ax=None):
-    """For 2-feature data: scatter the points and draw the w.x + b = 0 line."""
     if ax is None:
         _, ax = plt.subplots()
     plot_data(X, y, ax=ax)
