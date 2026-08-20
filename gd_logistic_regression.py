@@ -1,3 +1,5 @@
+# Gradient descent logistic regression
+
 import numpy as np
 import matplotlib
 
